@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+    --color-paper: #faf7f1;
+    --color-paper-muted: #efeadf;
+    --color-ink: #131320;
+    --color-ink-muted: #1d1c2c;
+    --color-accent: #3548c8;
+    --color-accent-dark: #7c8cff;
+    --color-line: #e4ddcd;
+    --color-line-dark: #2a293c;
+}
+
+@layer base {
+    html {
+        color-scheme: light dark;
+        font-family: var(--font-sans);
+        background: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html {
+            background: var(--color-ink);
+            color: var(--color-paper);
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :focus-visible {
+            outline-color: var(--color-accent-dark);
+        }
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-serif);
+        font-optical-sizing: auto;
+    }
+}
+
+/*
+ * Signature moment: staggered scan-line reveal of QR modules on (re)generation.
+ * Each module <rect> in the live preview carries a --row custom property (set inline by
+ * scripts/app.ts) so the whole grid sweeps top-to-bottom rather than fading in as one block.
+ */
+@keyframes qr-module-in {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.qr-surface .qr-module {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qr-module-in 220ms ease-out both;
+    animation-delay: calc(var(--row, 0) * var(--row-delay, 10ms));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qr-surface .qr-module {
+        animation: none;
+    }
+}

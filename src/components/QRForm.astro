@@ -1,0 +1,140 @@
+---
+const modes = [
+    { id: 'url', label: 'URL' },
+    { id: 'text', label: 'Text' },
+    { id: 'wifi', label: 'Wi-Fi' },
+    { id: 'vcard', label: 'Contact' }
+] as const;
+---
+
+<div class="rounded-3xl border border-(--color-line) bg-white/60 p-4 shadow-sm dark:border-(--color-line-dark) dark:bg-white/5 sm:p-6">
+    <div role="tablist" aria-label="QR code type" class="grid grid-cols-4 gap-1 rounded-full bg-(--color-paper-muted) p-1 dark:bg-(--color-ink-muted)">
+        {
+            modes.map((mode, i) => (
+                <button
+                    type="button"
+                    role="tab"
+                    id={`mode-tab-${mode.id}`}
+                    data-mode-button
+                    data-mode={mode.id}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    aria-controls={`mode-panel-${mode.id}`}
+                    class="rounded-full px-2 py-2 text-sm font-medium text-(--color-ink)/70 transition-colors data-[active=true]:bg-(--color-accent) data-[active=true]:text-white dark:text-(--color-paper)/70 dark:data-[active=true]:bg-(--color-accent-dark) dark:data-[active=true]:text-(--color-ink)"
+                    data-active={i === 0 ? 'true' : 'false'}
+                >
+                    {mode.label}
+                </button>
+            ))
+        }
+    </div>
+
+    <div class="mt-5 space-y-4">
+        <div id="mode-panel-url" data-mode-panel="url" role="tabpanel" aria-labelledby="mode-tab-url">
+            <label for="field-url" class="mb-1.5 block text-sm font-medium">Link</label>
+            <input
+                id="field-url"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                placeholder="https://example.com"
+                class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+            />
+        </div>
+
+        <div id="mode-panel-text" data-mode-panel="text" role="tabpanel" aria-labelledby="mode-tab-text" hidden>
+            <label for="field-text" class="mb-1.5 block text-sm font-medium">Text</label>
+            <textarea
+                id="field-text"
+                rows="3"
+                placeholder="Type or paste any text"
+                class="w-full resize-none rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+            ></textarea>
+        </div>
+
+        <div id="mode-panel-wifi" data-mode-panel="wifi" role="tabpanel" aria-labelledby="mode-tab-wifi" hidden class="space-y-3">
+            <div>
+                <label for="field-wifi-ssid" class="mb-1.5 block text-sm font-medium">Network name (SSID)</label>
+                <input
+                    id="field-wifi-ssid"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="My Wi-Fi"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+            <div>
+                <label for="field-wifi-password" class="mb-1.5 block text-sm font-medium">Password</label>
+                <input
+                    id="field-wifi-password"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Network password"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+            <div>
+                <span class="mb-1.5 block text-sm font-medium">Security</span>
+                <div role="radiogroup" aria-label="Wi-Fi security type" class="grid grid-cols-3 gap-1 rounded-full bg-(--color-paper-muted) p-1 dark:bg-(--color-ink-muted)">
+                    {
+                        (['WPA', 'WEP', 'nopass'] as const).map((enc) => (
+                            <button
+                                type="button"
+                                role="radio"
+                                data-wifi-enc-button
+                                data-enc={enc}
+                                aria-checked={enc === 'WPA' ? 'true' : 'false'}
+                                data-active={enc === 'WPA' ? 'true' : 'false'}
+                                class="rounded-full px-2 py-2 text-sm font-medium text-(--color-ink)/70 data-[active=true]:bg-(--color-accent) data-[active=true]:text-white dark:text-(--color-paper)/70 dark:data-[active=true]:bg-(--color-accent-dark) dark:data-[active=true]:text-(--color-ink)"
+                            >
+                                {enc === 'nopass' ? 'None' : enc}
+                            </button>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div id="mode-panel-vcard" data-mode-panel="vcard" role="tabpanel" aria-labelledby="mode-tab-vcard" hidden class="space-y-3">
+            <div>
+                <label for="field-vcard-name" class="mb-1.5 block text-sm font-medium">Name</label>
+                <input
+                    id="field-vcard-name"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Jane Doe"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+            <div>
+                <label for="field-vcard-phone" class="mb-1.5 block text-sm font-medium">Phone</label>
+                <input
+                    id="field-vcard-phone"
+                    type="tel"
+                    autocomplete="off"
+                    placeholder="+1 555 123 4567"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+            <div>
+                <label for="field-vcard-email" class="mb-1.5 block text-sm font-medium">Email</label>
+                <input
+                    id="field-vcard-email"
+                    type="email"
+                    autocomplete="off"
+                    placeholder="jane@example.com"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+            <div>
+                <label for="field-vcard-org" class="mb-1.5 block text-sm font-medium">Organization</label>
+                <input
+                    id="field-vcard-org"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Company name"
+                    class="w-full rounded-2xl border border-(--color-line) bg-transparent px-4 py-3 text-base outline-none dark:border-(--color-line-dark)"
+                />
+            </div>
+        </div>
+    </div>
+</div>

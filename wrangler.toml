@@ -1,0 +1,4 @@
+# Cloudflare Pages config for qr.teklohai.com — static site, no D1/Worker in v1.
+name = "qr-teklohai"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "dist"

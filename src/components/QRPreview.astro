@@ -1,0 +1,33 @@
+<div class="flex flex-col items-center gap-5 rounded-3xl border border-(--color-line) bg-white/60 p-6 shadow-sm dark:border-(--color-line-dark) dark:bg-white/5">
+    <div id="qr-surface" class="qr-surface flex aspect-square w-full max-w-[280px] items-center justify-center overflow-hidden rounded-2xl bg-white p-4 [&_svg]:h-full [&_svg]:w-full">
+        <p id="empty-state" class="px-2 text-center text-sm text-(--color-ink)/60">Start typing to generate your QR code</p>
+    </div>
+
+    <div class="grid w-full grid-cols-3 gap-2">
+        <button
+            type="button"
+            id="download-png"
+            disabled
+            class="rounded-full bg-(--color-accent) px-3 py-2.5 text-sm font-medium text-white disabled:opacity-40 dark:bg-(--color-accent-dark) dark:text-(--color-ink)"
+        >
+            PNG
+        </button>
+        <button
+            type="button"
+            id="download-svg"
+            disabled
+            class="rounded-full border border-(--color-line) px-3 py-2.5 text-sm font-medium disabled:opacity-40 dark:border-(--color-line-dark)"
+        >
+            SVG
+        </button>
+        <button
+            type="button"
+            id="copy-image"
+            disabled
+            class="rounded-full border border-(--color-line) px-3 py-2.5 text-sm font-medium disabled:opacity-40 dark:border-(--color-line-dark)"
+        >
+            Copy
+        </button>
+    </div>
+    <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
+</div>

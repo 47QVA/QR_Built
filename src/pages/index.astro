@@ -1,0 +1,29 @@
+---
+import ColorControls from '../components/ColorControls.astro';
+import QRForm from '../components/QRForm.astro';
+import QRPreview from '../components/QRPreview.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="QR Code Generator | Teklohai" description="Paste a link, text, Wi-Fi network, or contact card and get a clean, downloadable QR code instantly. Free, no signup.">
+    <main class="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
+        <header class="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+            <h1 class="font-display text-4xl leading-tight sm:text-5xl">Turn anything into a QR code.</h1>
+            <p class="mt-3 text-base text-(--color-ink)/70 dark:text-(--color-paper)/70 sm:text-lg">
+                Paste a link, type a message, or share a Wi-Fi password. Free, instant, no account needed.
+            </p>
+        </header>
+
+        <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_320px] md:items-start md:gap-8">
+            <div class="space-y-6 md:order-1">
+                <QRForm />
+                <ColorControls />
+            </div>
+            <div class="md:sticky md:top-10 md:order-2">
+                <QRPreview />
+            </div>
+        </div>
+    </main>
+
+    <script src="../scripts/app.ts"></script>
+</Base>
